@@ -1,0 +1,7 @@
+{
+  "name": "Aerologistics & Travels Ltd",
+  "description": "Premium corporate landing page for Lagos-based travel and aviation logistics firm, featuring advanced GSAP animations and a professional travel-focused design.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
