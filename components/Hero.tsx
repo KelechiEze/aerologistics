@@ -16,7 +16,11 @@ const HERO_IMAGES = [
   "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?auto=format&fit=crop&w=1920&q=90"
 ];
 
-const MOBILE_HERO = "https://images.unsplash.com/photo-1506015391300-4802dc7bbde4?auto=format&fit=crop&w=1000&q=90";
+// Desktop background image
+const DESKTOP_HERO = "https://images.unsplash.com/photo-1436491865332-7a61a109c0f3?auto=format&fit=crop&w=1920&q=80";
+
+// Mobile background image
+const MOBILE_HERO = "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=800&q=80";
 
 const Hero: React.FC<HeroProps> = ({ onBookFlight, onExploreServices, onNavigateToAbout }) => {
   const heroRef = useRef<HTMLElement>(null);
@@ -52,39 +56,33 @@ const Hero: React.FC<HeroProps> = ({ onBookFlight, onExploreServices, onNavigate
       { x: 50, opacity: 0.9 },
       { x: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, '-=0.2'
     );
-
-    // Background transition interval - REMOVED to prevent hiding
-    // const interval = setInterval(() => {
-    //   triggerTransition();
-    // }, 8000);
-
-    // return () => clearInterval(interval);
   }, []);
-
-  // REMOVED triggerTransition function to prevent background from hiding content
 
   return (
     <section ref={heroRef} className="relative h-screen w-full overflow-hidden flex items-center bg-[#0D1B2A]">
       
-      {/* SIMPLIFIED Background - Static */}
+      {/* Background for Desktop and Mobile */}
       <div className="absolute inset-0 z-0">
-        {/* Single background image - no transitions */}
+        {/* Desktop Background Image - Hidden on mobile */}
         <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${HERO_IMAGES[0]})` }}
+          className="hidden md:block absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${DESKTOP_HERO})` }}
         />
         
-        {/* Solid overlay for readability */}
-        <div className="absolute inset-0 bg-[#0D1B2A]/70"></div>
-        
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1B2A]/95 via-[#0D1B2A]/80 to-transparent"></div>
-        
-        {/* Mobile overlay */}
+        {/* Mobile Background Image - Visible only on mobile */}
         <div 
-          className="absolute inset-0 md:hidden bg-cover bg-center opacity-30"
+          className="md:hidden absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${MOBILE_HERO})` }}
         />
+        
+        {/* Solid overlay for readability - Different opacity for mobile vs desktop */}
+        <div className="absolute inset-0 bg-[#0D1B2A]/70"></div>
+        
+        {/* Gradient overlay for better text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D1B2A]/95 via-[#0D1B2A]/80 to-transparent"></div>
+        
+        {/* Additional gradient overlay for mobile */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0D1B2A]/50 to-[#0D1B2A] md:hidden"></div>
       </div>
 
       {/* Adjusted container with more top padding for desktop */}
